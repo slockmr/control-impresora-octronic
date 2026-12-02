@@ -1,0 +1,29 @@
+<Window x:Class="Octronic.Desktop.AdminWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="OCTRONIC | Administración" Width="1040" Height="680" MinWidth="780" MinHeight="480" WindowStartupLocation="CenterScreen" Background="#F3F5F8" FontFamily="Segoe UI">
+ <Grid>
+  <Grid.ColumnDefinitions><ColumnDefinition Width="210"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <Border Background="#142A44" Padding="20"><StackPanel>
+   <TextBlock Text="OCTRONIC" Foreground="White" FontSize="25" FontWeight="Bold"/>
+   <TextBlock Text="Administración" Foreground="#AFC2D8" Margin="0,4,0,30"/>
+   <TextBlock Text="Operación local" Foreground="White" FontSize="16" Margin="0,0,0,12"/>
+   <TextBlock Text="Capturas y dispositivos" Foreground="#AFC2D8" TextWrapping="Wrap"/>
+   <TextBlock Text="Laboratorio · sin despacho" Foreground="#A6DDC3" TextWrapping="Wrap" Margin="0,28,0,0"/>
+  </StackPanel></Border>
+  <Grid Grid.Column="1" Margin="22">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <StackPanel><TextBlock Text="Operación de impresión" FontSize="26" FontWeight="SemiBold" Foreground="#142A44"/>
+    <TextBlock Text="La revisión de cada nuevo trabajo se abre automáticamente. Mantén este panel abierto o minimizado." TextWrapping="Wrap" Foreground="#53657A" Margin="0,7,0,18"/></StackPanel>
+   <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,14">
+    <Button Content="Revisar seleccionado" Click="Review_Click" Padding="15,8" Margin="0,0,10,0"/>
+    <Button Content="Actualizar" Click="Refresh_Click" Padding="15,8" Margin="0,0,10,0"/>
+    <Button Content="Impresoras candidatas" Click="Printers_Click" Padding="15,8"/>
+   </StackPanel>
+   <DataGrid Grid.Row="2" x:Name="CapturesGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionMode="Single" MouseDoubleClick="Review_DoubleClick">
+    <DataGrid.Columns><DataGridTextColumn Header="Documento" Binding="{Binding Name}" Width="*"/><DataGridTextColumn Header="Formato" Binding="{Binding Format}" Width="135"/><DataGridTextColumn Header="Capturado" Binding="{Binding Date}" Width="145"/><DataGridTextColumn Header="Estado" Binding="{Binding State}" Width="120"/></DataGrid.Columns>
+   </DataGrid>
+   <TextBlock Grid.Row="3" x:Name="Status" TextWrapping="Wrap" Foreground="#53657A" Margin="0,14,0,0"/>
+  </Grid>
+ </Grid>
+</Window>
