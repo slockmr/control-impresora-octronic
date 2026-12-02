@@ -49,7 +49,8 @@ foreach ($node in $project.SelectNodes("//*[local-name()='AppxBundle']")) {
     $node.InnerText = 'Never'
 }
 $project.Save($projectPath)
+& (Join-Path $PSScriptRoot "Update-PsaLab.ps1") -LabPath $LabPath
 Write-Host "Prepared lab: $root"
-Write-Host "Open $(Join-Path $root 'PrintSupportApp\PrintSupportApp.sln') in Visual Studio 2022 with UWP and C++ v143 tools and SDK 26100."
+Write-Host "Open $(Join-Path $root 'PrintSupportApp\PrintSupportApp.sln') in Visual Studio 2022 with UWP tools and SDK 26100."
 Write-Host 'Select Debug / x64 (or another supported architecture), then deploy the project locally.'
 Write-Host 'No printers were changed by this preparation script.'
