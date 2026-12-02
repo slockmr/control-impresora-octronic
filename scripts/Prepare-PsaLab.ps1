@@ -1,8 +1,13 @@
 # Prepares a separate, pinned copy of the official Microsoft sample.
 # Does not install a package, create a queue, or modify printer permissions.
 [CmdletBinding()]
-param([string]$LabPath = (Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) 'octronic-psa-lab'))
+param([string]$LabPath)
 $ErrorActionPreference = 'Stop'
+if ([string]::IsNullOrWhiteSpace($LabPath)) {
+    $repoRoot = Split-Path -Parent $PSScriptRoot
+    $LabPath = Join-Path (Split-Path -Parent $repoRoot) 'octronic-psa-lab'
+}
+$LabPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($LabPath)
 $revision = '652343e4980cc962fb099496125cf749aee51c71'
 if (Test-Path -LiteralPath $LabPath) { throw "Lab path already exists: $LabPath. Use a new path." }
 git clone --no-checkout https://github.com/microsoft/print-oem-samples.git $LabPath

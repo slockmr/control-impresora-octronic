@@ -1,0 +1,23 @@
+name: PowerShell lab preparation
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare using Windows PowerShell 5.1 and default path
+        shell: powershell
+        run: |
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\Prepare-PsaLab.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Preparation failed' }
+          $lab = Join-Path (Split-Path -Parent $PWD.Path) 'octronic-psa-lab'
+          $path = Join-Path $lab 'PSASamples\UWP\CSharp\PrintSupportApp\Package.appxmanifest'
+          [xml]$manifest = Get-Content -LiteralPath $path -Raw
+          $printers = @($manifest.SelectNodes("//*[local-name()='PrintSupportVirtualPrinter']"))
+          if ($printers.Count -ne 1 -or $printers[0].GetAttribute('DisplayName') -ne 'OCTRONIC Capture Lab' -or $printers[0].HasAttribute('OutputFileTypes')) {
+            throw 'Unexpected virtual printer declaration'
+          }
