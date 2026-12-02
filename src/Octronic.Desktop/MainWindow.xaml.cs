@@ -112,7 +112,7 @@ public partial class MainWindow : Window
                 await page.RenderToStreamAsync(stream, new PdfPageRenderOptions {
                     DestinationWidth = (uint)Math.Max(1, Math.Round(size.Width * scale)),
                     DestinationHeight = (uint)Math.Max(1, Math.Round(size.Height * scale)),
-                    BackgroundColor = Windows.UI.Colors.White
+                    BackgroundColor = new Windows.UI.Color { A = 255, R = 255, G = 255, B = 255 }
                 });
                 if (stream.Size is 0 or > 16000000) throw new InvalidDataException("Render inválido.");
                 stream.Seek(0);
