@@ -14,12 +14,12 @@ namespace Tasks
         private BackgroundTaskDeferral taskDeferral;
         private const long MaxBytes = 100L * 1024 * 1024;
 
-        public void Run(IBackgroundTaskInstance instance)
+        public void Run(IBackgroundTaskInstance taskInstance)
         {
-            taskDeferral = instance.GetDeferral();
+            taskDeferral = taskInstance.GetDeferral();
             try
             {
-                var details = (PrintWorkflowVirtualPrinterTriggerDetails)instance.TriggerDetails;
+                var details = (PrintWorkflowVirtualPrinterTriggerDetails)taskInstance.TriggerDetails;
                 var session = details.VirtualPrinterSession;
                 session.VirtualPrinterDataAvailable += Capture;
                 session.Start();
